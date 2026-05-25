@@ -1,8 +1,10 @@
 # xsearch
 
-`xsearch` is a local Go CLI for retrieving Twitter/X posts and users with a user-provided authenticated cookie session.
+`xsearch` is a local Twitter/X research tool that works both as a normal command-line program for humans and as an agent-ready executable for AI agents.
 
-It is built with Cobra, stores config at `~/.xsearch/config.json`, and prints JSON for every command, including errors and help output.
+Humans can build or install the binary and run it directly as `xsearch`. Agents can use the same executable by following the root [`SKILL.md`](SKILL.md), which describes how to map research requests to commands, handle JSON output, paginate results, and avoid exposing cookie secrets.
+
+It is written in Go, built with Cobra, stores config at `~/.xsearch/config.json`, and prints JSON for every command, including errors and help output.
 
 ## Features
 
@@ -12,6 +14,17 @@ It is built with Cobra, stores config at `~/.xsearch/config.json`, and prints JS
 - Import browser-exported cookies from a file or stdin.
 - Page through search results with returned cursors.
 - Keep command output machine-readable with JSON-only responses.
+- Provide root `SKILL.md` guidance for AI agents using the same local executable.
+
+## Humans And Agents
+
+For human use, install or build the CLI and run commands such as:
+
+```bash
+xsearch search-posts "open source ai lang:en -filter:replies"
+```
+
+For agent use, keep the executable available as `xsearch` and point the agent at [`SKILL.md`](SKILL.md). The skill is not a separate implementation; it is operational guidance for using this same CLI safely and consistently.
 
 ## Install From Source
 
