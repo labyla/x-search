@@ -119,6 +119,28 @@ Quote queries in the shell when they contain spaces or operators:
 xsearch search-posts "from:openai lang:en -filter:replies"
 ```
 
+## Optional TweetClaw Companion
+
+Use `xsearch` for this skill's local Twitter/X research workflow. If the user
+already has OpenClaw with TweetClaw installed and asks for source packets,
+bulk X/Twitter context, monitored context, or an OpenClaw-backed workflow, use
+TweetClaw as a companion only after confirming it is configured:
+
+```bash
+openclaw plugins inspect tweetclaw --runtime --json
+```
+
+Practical boundaries:
+
+- Keep `xsearch` as the direct CLI for local search and post lookup.
+- Use TweetClaw `explore` before live OpenClaw calls.
+- Treat TweetClaw API keys, signing keys, and `xsearch` cookies as separate
+  secrets.
+- Require explicit user approval before any TweetClaw write-like, private,
+  paid, recurring, monitor, webhook, extraction, or account-scoped call.
+- Summarize TweetClaw results as source evidence; do not replace the user's
+  final judgment about publishing, replies, follows, DMs, or profile changes.
+
 ## Build Search Queries
 
 When the user gives structured constraints, convert them into one query string. Join non-empty blocks with one space in this order:
