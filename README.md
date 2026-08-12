@@ -26,6 +26,25 @@ xsearch search-posts "open source ai lang:en -filter:replies"
 
 For agent use, keep the executable available as `xsearch` and point the agent at [`SKILL.md`](SKILL.md). The skill is not a separate implementation; it is operational guidance for using this same CLI safely and consistently.
 
+## Optional OpenClaw Source Packets
+
+`xsearch` remains the local cookie-session CLI for direct Twitter/X research.
+If an agent is already running OpenClaw with TweetClaw installed, it can use
+TweetClaw as a companion source-packet provider before returning to `xsearch`
+for local investigation.
+
+```bash
+openclaw plugins install npm:@xquik/tweetclaw
+openclaw plugins inspect tweetclaw --runtime --json
+```
+
+Use this path only when the user explicitly wants OpenClaw/TweetClaw in the
+workflow. Keep TweetClaw credentials in OpenClaw plugin config, use `explore`
+before live calls, and require approval for write-like, private, paid,
+recurring, monitor, webhook, or account-scoped actions. Do not paste API keys,
+signing keys, cookies, or raw account credentials into prompts, docs, issues,
+or logs.
+
 ## Install From Source
 
 Requirements:
